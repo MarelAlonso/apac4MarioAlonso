@@ -1,0 +1,228 @@
+{
+  "info": {
+    "name": "APAC4_SPRING - API Banco de Pruebas",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-1234567890ab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Servidor",
+      "item": [
+        {
+          "name": "API Root",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}"
+          }
+        },
+        {
+          "name": "API Info",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/info"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alumnos",
+      "item": [
+        {
+          "name": "Get todos los alumnos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/alumnos"
+          }
+        },
+        {
+          "name": "Get alumno por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/alumnos/1"
+          }
+        },
+        {
+          "name": "Get alumnos por nombre",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/alumnos/nombre/Alejandro"
+          }
+        },
+        {
+          "name": "Crear alumno",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Asier\",\n  \"apellido\": \"Garcia\",\n  \"email\": \"asier@gmail.com\",\n  \"cursoId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/alumnos"
+          }
+        },
+        {
+          "name": "Actualizar alumno (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Alejandro Modificado\",\n  \"apellido\": \"Martinez\",\n  \"email\": \"nuevo@email.com\",\n  \"cursoId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/alumnos/1"
+          }
+        },
+        {
+          "name": "Actualizar alumno (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patch@email.com\"\n}"
+            },
+            "url": "{{baseUrl}}/alumnos/1"
+          }
+        },
+        {
+          "name": "Eliminar alumno",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/alumnos/100"
+          }
+        },
+        {
+          "name": "Alumnos por curso",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/alumnos/curso/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cursos",
+      "item": [
+        {
+          "name": "Get todos los cursos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cursos"
+          }
+        },
+        {
+          "name": "Get curso por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cursos/1"
+          }
+        },
+        {
+          "name": "Get cursos por sector",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cursos/sector/Informática"
+          }
+        },
+        {
+          "name": "Crear curso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCurso\": \"DAM\",\n  \"sector\": \"Informática\",\n  \"anyo\": 2025,\n  \"nombreTutor\": \"Juan Pérez\",\n  \"emailTutor\": \"juan.perez@instituto.es\"\n}"
+            },
+            "url": "{{baseUrl}}/cursos"
+          }
+        },
+        {
+          "name": "Actualizar curso (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCurso\": \"DAM ACTUALIZADO\",\n  \"sector\": \"Informática\",\n  \"anyo\": 2026,\n  \"nombreTutor\": \"Tutor Nuevo\",\n  \"emailTutor\": \"nuevo@instituto.es\"\n}"
+            },
+            "url": "{{baseUrl}}/cursos/1"
+          }
+        },
+        {
+          "name": "Actualizar curso (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sector\": \"Tecnología\"\n}"
+            },
+            "url": "{{baseUrl}}/cursos/1"
+          }
+        },
+        {
+          "name": "Eliminar curso",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/cursos/7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Errores",
+      "item": [
+        {
+          "name": "Alumno inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/alumnos/9999"
+          }
+        },
+        {
+          "name": "Curso inexistente",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cursos/9999"
+          }
+        }
+      ]
+    }
+  ]
+}

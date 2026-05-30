@@ -1,0 +1,162 @@
+BANCO DE PRUEBAS POSTMAN - APAC4_SPRING
+
+GET API (HATEOAS)
+
+GET http://localhost:8080/api
+
+---
+
+GET INFO SERVIDOR
+
+GET http://localhost:8080/api/info
+
+==================================================
+ALUMNOS
+=======
+
+GET TODOS LOS ALUMNOS
+
+GET http://localhost:8080/api/alumnos
+
+---
+
+GET ALUMNO POR ID
+
+GET http://localhost:8080/api/alumnos/1
+
+---
+
+GET ALUMNOS POR NOMBRE
+
+GET http://localhost:8080/api/alumnos/nombre/Alejandro
+
+---
+
+POST ALUMNO
+
+POST http://localhost:8080/api/alumnos
+
+Body (raw JSON)
+
+{
+"nombre": "Asier",
+"apellido": "Garcia",
+"email": "[asier@gmail.com](mailto:asier@gmail.com)",
+"cursoId": 1
+}
+
+---
+
+PUT ALUMNO
+
+PUT http://localhost:8080/api/alumnos/1
+
+Body (raw JSON)
+
+{
+"nombre": "Alejandro Modificado",
+"apellido": "Martinez",
+"email": "[nuevo@email.com](mailto:nuevo@email.com)",
+"cursoId": 1
+}
+
+---
+
+PATCH ALUMNO
+
+PATCH http://localhost:8080/api/alumnos/1
+
+Body (raw JSON)
+
+{
+"email": "[patch@email.com](mailto:patch@email.com)"
+}
+
+---
+
+DELETE ALUMNO
+
+DELETE http://localhost:8080/api/alumnos/100
+
+(usar el id de un alumno creado previamente)
+
+==================================================
+CURSOS
+======
+
+GET TODOS LOS CURSOS
+
+GET http://localhost:8080/api/cursos
+
+---
+
+GET CURSO POR ID
+
+GET http://localhost:8080/api/cursos/1
+
+---
+
+POST CURSO
+
+POST http://localhost:8080/api/cursos
+
+Body (raw JSON)
+
+{
+"nombreCurso": "ASIR",
+"sector": "Informática",
+"anyo": 2025,
+"nombreTutor": "Pedro Gómez",
+"emailTutor": "[pedro@instituto.es](mailto:pedro@instituto.es)"
+}
+
+---
+
+PUT CURSO
+
+PUT http://localhost:8080/api/cursos/1
+
+Body (raw JSON)
+
+{
+"nombreCurso": "DAM ACTUALIZADO",
+"sector": "Informática",
+"anyo": 2026,
+"nombreTutor": "Tutor Nuevo",
+"emailTutor": "[nuevo@instituto.es](mailto:nuevo@instituto.es)"
+}
+
+---
+
+PATCH CURSO
+
+PATCH http://localhost:8080/api/cursos/1
+
+Body (raw JSON)
+
+{
+"sector": "Tecnología"
+}
+
+---
+
+DELETE CURSO
+
+DELETE http://localhost:8080/api/cursos/7
+
+(usar el id de un curso creado previamente)
+
+
+==================================================
+OTRAS CONSULTAS
+===============
+
+ALUMNOS DE UN CURSO
+
+GET http://localhost:8080/api/alumnos/curso/1
+
+---
+
+CURSOS DE UN SECTOR
+
+GET http://localhost:8080/api/cursos/sector/Informática
